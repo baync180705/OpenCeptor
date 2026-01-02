@@ -1,0 +1,10 @@
+services:
+  api:
+    container_name: ${APP_NAME}-dev
+    volumes:
+      - .:/app
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - MODE=debug
+    
