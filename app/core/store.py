@@ -48,5 +48,8 @@ class RequestStore:
         if not self._response:
             return None
         return self._response[-1]
+    
+    def response_count(self) -> int:
+        return len(self._response)
 
 request_store = RequestStore()
