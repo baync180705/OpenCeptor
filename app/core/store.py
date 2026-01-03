@@ -8,7 +8,9 @@ class RequestStore:
     """
     def __init__(self):
         self._storage: List[Dict] = []
+        self._response: List[Dict] = [] # LIFO Impl
 
+    # _storage methods
     def add(self, request_data: Dict):
         record = {
             "stored_at": datetime.now(),
@@ -32,5 +34,19 @@ class RequestStore:
             filtered_results.append(record["data"])
             
         return filtered_results
+    
+    # _response methods
+    def push_response(self, response_data: Dict):
+        self._response.append(response_data)
+
+    def fetch_and_pop_response(self) -> Optional[Dict]:
+        if not self._response:
+            return None
+        return self._response.pop()
+
+    def peek_response(self) -> Optional[Dict]:
+        if not self._response:
+            return None
+        return self._response[-1]
 
 request_store = RequestStore()
